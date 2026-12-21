@@ -1,0 +1,26 @@
+identity:
+  author: datagleaner
+  name: datagleaner_contacts
+  label:
+    en_US: Data Gleaner Contacts
+  description:
+    en_US: Find company emails, official websites and named team members with Data Gleaner Actors on your own Apify account.
+  icon: icon.svg
+credentials_for_provider:
+  apify_api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Apify API token
+    placeholder:
+      en_US: apify_api_...
+    help:
+      en_US: Your own Apify API token (Apify Console > Settings > API & integrations). Runs and charges happen on your Apify account.
+    url: https://console.apify.com/settings/integrations
+tools:
+  - tools/website_contacts.yaml
+  - tools/company_website.yaml
+  - tools/team_members.yaml
+extra:
+  python:
+    source: provider/datagleaner_contacts.py

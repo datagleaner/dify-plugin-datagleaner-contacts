@@ -1,0 +1,50 @@
+identity:
+  name: team_members
+  author: datagleaner
+  label:
+    en_US: "Team Members"
+description:
+  human:
+    en_US: "Find named people with job titles on a company's own team, about and leadership pages (Data Gleaner Decision Makers Finder on your Apify account). Pay per person found."
+  llm: "Find named people and job titles published on company team pages. Input: domains. Returns personName, jobTitle and seniority per person, only what the company site itself publishes."
+parameters:
+  - name: domains
+    type: string
+    required: true
+    label:
+      en_US: "Company websites"
+    human_description:
+      en_US: "Company domains, one per line or comma separated, for example acme.com or acme.com/team."
+    llm_description: "Company domains, comma or newline separated."
+    form: llm
+  - name: max_people_per_domain
+    type: number
+    required: false
+    label:
+      en_US: "Max people per domain"
+    human_description:
+      en_US: "Most senior first. Empty uses the Actor default; 0 means no limit."
+    llm_description: "Optional cap on people returned per domain."
+    form: form
+  - name: seniority
+    type: string
+    required: false
+    label:
+      en_US: "Seniority filter"
+    human_description:
+      en_US: "Optional comma separated levels to keep, for example founder, c-level, vp. People filtered out are not billed."
+    llm_description: "Optional comma separated seniority levels such as founder, c-level, vp."
+    form: llm
+  - name: max_charge_usd
+    type: number
+    required: false
+    default: 0.5
+    label:
+      en_US: "Max charge (USD)"
+    human_description:
+      en_US: "Spending cap for one run on your Apify account. The run stops when it is reached. Default 0.5."
+    llm_description: "Maximum US dollars one run may charge. Leave at default unless the user sets a budget."
+    form: form
+extra:
+  python:
+    source: tools/team_members.py

@@ -1,0 +1,30 @@
+version: 0.0.1
+type: plugin
+author: datagleaner
+name: datagleaner_contacts
+label:
+  en_US: Data Gleaner Contacts
+description:
+  en_US: Find company emails, official websites and named team members with Data Gleaner Actors on your own Apify account.
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/datagleaner_contacts.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-21T12:00:00Z
+privacy: PRIVACY.md
+verified: false

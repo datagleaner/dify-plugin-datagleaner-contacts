@@ -1,0 +1,41 @@
+identity:
+  name: website_contacts
+  author: datagleaner
+  label:
+    en_US: "Website Contact Details"
+description:
+  human:
+    en_US: "Extract emails, phone numbers and social links from company websites (Data Gleaner Website Contact Details Scraper on your Apify account). Pay per website with an email found; other sites are free."
+  llm: "Find public emails, phone numbers and social profiles on company websites. Input: websites, one per line or comma separated. Returns one row per website with bestEmail, emails, phones and socials."
+parameters:
+  - name: websites
+    type: string
+    required: true
+    label:
+      en_US: "Websites"
+    human_description:
+      en_US: "Company websites or domains, one per line or comma separated, for example example.com."
+    llm_description: "Company websites or domains, comma or newline separated."
+    form: llm
+  - name: max_pages_per_site
+    type: number
+    required: false
+    label:
+      en_US: "Max pages per site"
+    human_description:
+      en_US: "Pages read per site (home page plus contact, about and legal pages). Leave empty for the Actor default."
+    llm_description: "Optional pages read per site."
+    form: form
+  - name: max_charge_usd
+    type: number
+    required: false
+    default: 0.5
+    label:
+      en_US: "Max charge (USD)"
+    human_description:
+      en_US: "Spending cap for one run on your Apify account. The run stops when it is reached. Default 0.5."
+    llm_description: "Maximum US dollars one run may charge. Leave at default unless the user sets a budget."
+    form: form
+extra:
+  python:
+    source: tools/website_contacts.py

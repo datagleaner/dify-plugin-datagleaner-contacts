@@ -1,0 +1,50 @@
+identity:
+  name: company_website
+  author: datagleaner
+  label:
+    en_US: "Company Website Finder"
+description:
+  human:
+    en_US: "Turn company names into official websites with a confidence score (Data Gleaner Company Domain Finder on your Apify account). Pay per website found; misses are free."
+  llm: "Find the official website of each company name. Input: companies, one per line; add a location after a comma to tell same-named companies apart. Returns domain, website and confidence."
+parameters:
+  - name: companies
+    type: string
+    required: true
+    label:
+      en_US: "Company names"
+    human_description:
+      en_US: "One company per line. Add a location after a comma to tell same-named companies apart, for example Bosch, Germany."
+    llm_description: "Company names, one per line, optionally followed by a comma and a location."
+    form: llm
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Optional country name or ISO code used for names that have none of their own."
+    llm_description: "Optional country name or ISO code."
+    form: llm
+  - name: min_confidence
+    type: number
+    required: false
+    label:
+      en_US: "Minimum confidence"
+    human_description:
+      en_US: "A website is returned and billed only at or above this confidence (0 to 1)."
+    llm_description: "Optional confidence floor between 0 and 1."
+    form: form
+  - name: max_charge_usd
+    type: number
+    required: false
+    default: 0.5
+    label:
+      en_US: "Max charge (USD)"
+    human_description:
+      en_US: "Spending cap for one run on your Apify account. The run stops when it is reached. Default 0.5."
+    llm_description: "Maximum US dollars one run may charge. Leave at default unless the user sets a budget."
+    form: form
+extra:
+  python:
+    source: tools/company_website.py
