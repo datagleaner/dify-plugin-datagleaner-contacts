@@ -1,4 +1,4 @@
-version: 0.0.1
+version: 0.0.2
 type: plugin
 author: datagleaner
 name: datagleaner_contacts
@@ -16,7 +16,7 @@ plugins:
   tools:
     - provider/datagleaner_contacts.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.2
   arch:
     - amd64
     - arm64
@@ -27,4 +27,12 @@ meta:
   minimum_dify_version: 1.0.0
 created_at: 2026-12-21T12:00:00Z
 privacy: PRIVACY.md
+contact: datagleaner@gmail.com
+repo: https://github.com/datagleaner/dify-plugin-datagleaner-contacts
+tags:
+  - search
+  - business
 verified: false
+network:
+  domains:
+    - api.apify.com

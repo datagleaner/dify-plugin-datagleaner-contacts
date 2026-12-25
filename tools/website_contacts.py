@@ -4,7 +4,7 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.apify_client import charge_cap, run_actor, split_list
+from tools.apify_client import charge_cap, run_actor, split_list, summary
 
 
 class WebsiteContactsTool(Tool):
@@ -17,12 +17,12 @@ class WebsiteContactsTool(Tool):
             yield self.create_text_message("Give at least one website.")
             return
         try:
-            rows = run_actor(token, self.ACTOR, run_input, charge_cap(tool_parameters.get("max_charge_usd")))
+            rows, note = run_actor(token, self.ACTOR, run_input, charge_cap(tool_parameters.get("max_charge_usd")))
         except RuntimeError as exc:
             yield self.create_text_message(str(exc))
             return
-        yield self.create_text_message(f"{len(rows)} result row(s).")
-        yield self.create_json_message({"results": rows})
+        yield self.create_text_message(summary(rows, note))
+        yield self.create_json_message({"results": rows, "note": note})
 
     @staticmethod
     def _build_input(p: dict[str, Any]) -> dict[str, Any] | None:
