@@ -18,6 +18,7 @@ STOPPED_AT_CAP = re.compile(r"stopped at", re.I)
 CAP_HIT_ON_LAST_ITEM = re.compile(r"\b0 not (processed|started)|\b(\d+) of \2 names looked up", re.I)
 TEAM_ACTOR = "datagleaner~team-page-contacts"
 DEFAULT_PEOPLE_PER_DOMAIN = 25
+SITES_NAMED = 20
 
 
 def split_list(value: Any) -> list[str]:
@@ -113,3 +114,22 @@ def run_actor(token: str, actor: str, run_input: dict[str, Any], max_charge_usd:
 
 def summary(rows: list[dict[str, Any]], note: str) -> str:
     return f"{len(rows)} result row(s). {note}".strip()
+
+
+def split_people(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    people = [row for row in rows if row.get("personName")]
+    missed = [
+        {"site": row.get("domain") or row.get("input"), "status": row.get("status"), "reason": row.get("failureReason")}
+        for row in rows
+        if not row.get("personName")
+    ]
+    return people, missed
+
+
+def team_summary(people: list[dict[str, Any]], missed: list[dict[str, Any]], note: str) -> str:
+    text = summary(people, note)
+    if not missed:
+        return text
+    named = ", ".join(str(m["site"]) for m in missed[:SITES_NAMED])
+    more = f" and {len(missed) - SITES_NAMED} more" if len(missed) > SITES_NAMED else ""
+    return f"{text} No person from {len(missed)} site(s), not billed: {named}{more}."

@@ -4,7 +4,7 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.apify_client import charge_cap, run_actor, split_list, summary
+from tools.apify_client import charge_cap, run_actor, split_list, split_people, team_summary
 
 
 class TeamMembersTool(Tool):
@@ -21,8 +21,9 @@ class TeamMembersTool(Tool):
         except RuntimeError as exc:
             yield self.create_text_message(str(exc))
             return
-        yield self.create_text_message(summary(rows, note))
-        yield self.create_json_message({"results": rows, "note": note})
+        people, missed = split_people(rows)
+        yield self.create_text_message(team_summary(people, missed, note))
+        yield self.create_json_message({"results": people, "sites_without_people": missed, "note": note})
 
     @staticmethod
     def _build_input(p: dict[str, Any]) -> dict[str, Any] | None:
