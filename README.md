@@ -5,8 +5,8 @@ Three tools that run [Data Gleaner](https://apify.com/datagleaner) Actors on **y
 | Tool | Actor | Returns | Price (set by Apify, check the Actor page) |
 |---|---|---|---|
 | Website Contact Details | [website-contact-details-scraper](https://apify.com/datagleaner/website-contact-details-scraper) | emails, phones, social links per website | $0.005 per website with an email on the Free plan; other sites free |
-| Company Website Finder | [company-domain-finder](https://apify.com/datagleaner/company-domain-finder) | official website and confidence per company name | $0.001 per website found; misses free |
-| Team Members | [team-page-contacts](https://apify.com/datagleaner/team-page-contacts) | named people, job title, seniority from a company's own team pages | $0.004 per person found |
+| Company Website Finder | [company-domain-finder](https://apify.com/datagleaner/company-domain-finder) | official website and confidence per company name | $0.001 per website found; misses free; from 8 January 2027 a run also has a start fee of $0.0005 per GB of memory |
+| Team Members | [team-page-contacts](https://apify.com/datagleaner/team-page-contacts) | named people, job title, seniority from a company's own team pages | $0.004 per person found; from 9 January 2027 a run also has a start fee of $0.002 per GB of memory |
 
 ## Setup
 
