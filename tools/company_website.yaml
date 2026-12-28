@@ -5,7 +5,7 @@ identity:
     en_US: "Company Website Finder"
 description:
   human:
-    en_US: "Turn company names into official websites with a confidence score (Data Gleaner Company Domain Finder on your Apify account). Pay per website found; misses are free."
+    en_US: "Turn company names into official websites with a confidence score (Data Gleaner Company Domain Finder on your Apify account). Pay per website found; names not found are free. From 8 January 2027 each run also has a US$0.0005 start fee."
   llm: "Find the official website of each company name. Input: companies, one per line; add a location after a comma to tell same-named companies apart. Returns domain, website and confidence."
 parameters:
   - name: companies

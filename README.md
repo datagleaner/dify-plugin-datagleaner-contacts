@@ -37,5 +37,6 @@ Results come back as JSON (`{"results": [...]}`) plus a one-line count. A run ma
 
 ## Changes
 
+- 0.0.4: tool descriptions and price table state the start fees of 8 January 2027 (Company Website Finder) and 9 January 2027 (Team Members). Texts only.
 - 0.0.3: Team Members lists only people under `results`; sites that gave no person are listed under `sites_without_people` with the reason (not billed).
 - 0.0.2: Team Members price corrected to $0.004 per person; all paid rows are returned (0.0.1 stopped at 200); a run that ends early says so, also when your charge cap held people back; a cap reached exactly on the last item is not called unfinished.

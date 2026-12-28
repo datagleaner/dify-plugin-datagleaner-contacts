@@ -5,7 +5,7 @@ identity:
     en_US: "Team Members"
 description:
   human:
-    en_US: "Find named people with job titles on a company's own team, about and leadership pages (Data Gleaner Decision Makers Finder on your Apify account). Pay per person found."
+    en_US: "Find named people with job titles on a company's own team, about and leadership pages (Data Gleaner Decision Makers Finder on your Apify account). Pay per person found. From 9 January 2027 each run also has a start fee of US$0.002 per GB of memory."
   llm: "Find named people and job titles published on company team pages. Input: domains. Returns personName, jobTitle and seniority per person, only what the company site itself publishes."
 parameters:
   - name: domains
